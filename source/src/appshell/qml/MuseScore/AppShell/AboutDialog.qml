@@ -59,7 +59,7 @@ UiComponentsQml.StyledDialogView {
                 id: logo
                 Layout.alignment: Qt.AlignHCenter
 
-                source: "resources/mu_logo.svg"
+                source: "resources/muses_go_logo.jpg"
                 sourceSize: Qt.size(100, 100)
 
                 MouseArea {

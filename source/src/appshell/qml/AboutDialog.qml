@@ -77,7 +77,7 @@ StyledDialogView {
                     id: logo
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    source: "qrc:/qml/resources/mu_logo.svg"
+                    source: "qrc:/qml/resources/muses_go_logo.jpg"
                     sourceSize: Qt.size(80, 80)
 
                     MouseArea {

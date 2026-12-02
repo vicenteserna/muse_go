@@ -102,6 +102,7 @@ qt_add_qml_module(appshell_qml
         FirstLaunchSetup/resources/MuseSounds.png
         FirstLaunchSetup/resources/VideoTutorials.png
         resources/mu_logo.svg
+        resources/muses_go_logo.jpg
     IMPORTS
         Muse.Ui
         Muse.UiComponents
