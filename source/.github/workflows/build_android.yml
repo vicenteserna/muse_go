@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# muses_go Android - CI Build Workflow(Qt for Android 路径)
+#
+# 在 GitHub Actions 上构建 muses_go APK(Qt 全量移植路线)。
+# - 复用桌面端 QML UI
+# - 通过 CMake + androiddeployqt 打包
+#
+# ⚠️ 状态：best-effort，尚未在 CI 上跑通。
+# 已知风险：本工作流把构建目录放在源码树内（build.android/），而 androiddeployqt 在源码树内
+# 同时存在 _install 与 QML 依赖时会跳过全部 Qt QML 模块，产出缺少 Qt 库的 APK。
+# 本地出货流程通过「构建目录放在源码树之外 + 手工完成 androiddeployqt 的工作」规避该问题，
+# 详见 docs/muses_go/ANDROID_BUILD.md 与 scripts/android/package-apk.ps1。
+# 因此这里仅保留手动触发，避免持续产生失败的检查状态。
+name: Build Android APK (Qt for Android, experimental)
+
+on:
+  workflow_dispatch:
+
+env:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.caching=true -Dorg.gradle.parallel=true"
+  JAVA_TOOLCHAIN_OPTIONS: "-Xmx4g"
+  QT_VERSION: "6.8.0"
+  NDK_VERSION: "25.2.9519653"
+
+jobs:
+  build-debug-apk:
+    name: Build Debug APK (Qt for Android)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+            ndk;${{ env.NDK_VERSION }}
+
+      - name: Install Qt for Android
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: 'linux'
+          target: 'android'
+          arch: 'android_arm64_v8a'
+          modules: 'qtquickcontrols2 qtquick3d qtsvg qt5compat qtmultimedia'
+          cache: true
+
+      - name: Configure CMake (Qt for Android)
+        run: |
+          cmake -S . -B build.android \
+            -DCMAKE_TOOLCHAIN_FILE=$QT_ROOT_DIR/lib/cmake/Qt6/qt.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-29 \
+            -DANDROID_STL=c++_shared \
+            -DANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }} \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DBUILD_TESTING=OFF \
+            -DMUSESCORE_BUILD_CONFIGURATION=android
+
+      - name: Build application library
+        run: cmake --build build.android --parallel $(nproc) --target mscore
+
+      - name: Run androiddeployqt
+        working-directory: build.android
+        run: |
+          $QT_ROOT_DIR/bin/androiddeployqt \
+            --input src/app/MuseScoreStudioAndroidDeploymentSettings.json \
+            --output android-build \
+            --deployment bundled \
+            --gradle \
+            --android-platform android-34 \
+            --jdk $JAVA_HOME
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: muses_go-android-debug-apk
+          path: build.android/android-build/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build.android/CMakeCache.txt
+            build.android/CMakeFiles/CMakeOutput.log
+            build.android/CMakeFiles/CMakeError.log
+            build.android/src/app/MuseScoreStudioAndroidDeploymentSettings.json
+          retention-days: 7
+          if-no-files-found: ignore

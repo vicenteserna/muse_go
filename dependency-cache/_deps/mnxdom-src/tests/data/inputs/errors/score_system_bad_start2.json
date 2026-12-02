@@ -1,0 +1,42 @@
+{
+    "mnx": {
+        "version": 1
+    },
+    "global": {
+        "measures": [
+            {
+                "id": "m2"
+            },
+            {
+                "id": "m3"
+            },
+            {
+                "id": "m4"
+            },
+            {
+                "id": "m5"
+            },
+            {
+                "id": "m6"
+            }
+        ]
+    },
+    "parts": [],
+    "scores": [
+        {
+            "name": "Score",
+            "pages": [
+                {
+                    "systems": []
+                },
+                {
+                    "systems": [
+                        {
+                            "measure": "m3"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

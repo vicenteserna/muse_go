@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-only
+  MuseScore Android - Data Extraction Rules (Android 12+ / API 31+)
+
+  定义在以下两种场景下,哪些数据可被导出:
+    1. deviceTransfer:用户将数据迁移到新设备;
+    2. backup:用户主动触发 adb backup 或设备厂商备份工具。
+
+  与 backup_rules.xml 配合使用,本文件优先级更高(在 Android 12+ 设备上)。
+  参考文档:https://developer.android.com/identity/data/backup#xml-config-syntax
+
+  设计原则:
+    - 用户可见文档(.mscz/.mscx):在迁移场景下包含(换机后用户希望继续编辑),
+      但在备份场景下排除(避免占用云存储);
+    - 渲染缓存:两种场景都排除;
+    - native 库:由 APK 直接提供,无需备份。
+-->
+<data-extraction-rules>
+    <!-- ===== 设备迁移场景 ===== -->
+    <cloud-backup>
+        <!-- 用户首选项(主题、PPI 偏好、最近 SoundFont 路径等) -->
+        <include domain="sharedpref" path="." />
+        <!-- 最近文件索引(仅路径列表) -->
+        <include domain="file" path="recent_files.json" />
+
+        <!-- 乐谱内容文件:迁移时不自动包含(用户应通过 SAF 同步) -->
+        <exclude domain="file" path="scores/" />
+        <!-- SoundFont 大文件:不自动备份 -->
+        <exclude domain="file" path="soundfonts/" />
+        <!-- 缓存:可重建 -->
+        <exclude domain="file" path="cache/" />
+        <exclude domain="file" path="code_cache/" />
+        <exclude domain="file" path="no_backup/" />
+        <exclude domain="sharedpref" path="device_profile.xml" />
+    </cloud-backup>
+
+    <!-- ===== 设备间迁移场景(更宽松,允许包含乐谱) ===== -->
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <include domain="file" path="recent_files.json" />
+        <!-- 迁移场景下允许包含乐谱文件 -->
+        <include domain="file" path="scores/" />
+
+        <exclude domain="file" path="soundfonts/" />
+        <exclude domain="file" path="cache/" />
+        <exclude domain="file" path="code_cache/" />
+        <exclude domain="file" path="no_backup/" />
+        <exclude domain="sharedpref" path="device_profile.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# MuseScore Android - 完整接入版 CMake 配置模板
+#
+# 本文件为"完整 native 接入"模式的 CMakeLists.txt 模板。
+# 当 Qt6 for Android + NDK 工具链就位时,把本文件复制为
+# `app/src/main/cpp/CMakeLists.txt`(覆盖现有 stub 版)并在
+# `app/build.gradle.kts` 中重新启用 externalNativeBuild 即可激活。
+#
+# 与 stub 版的区别:
+#   - 链接真实的 `engraving` / `muse_global` / `muse_draw` targets(由 src/CMakeLists.txt 定义)
+#   - 通过 Qt6::Core / Qt6::Gui 提供 QImage / QString
+#   - thirdparty 仅 header-only 的 `dtl`(由 src/engraving/CMakeLists.txt 自动引入)
+#   - 输出的 libmusescore_jni.so 包含完整 engraving 渲染管线
+#
+# 启用步骤:
+#   1. 设置环境变量:
+#        QT_ANDROID_HOME=<Qt 安装根>/6.7.3/android_arm64_v8a
+#        ANDROID_NDK_HOME=<Android SDK 根>/ndk/25.2.9519653
+#   2. 在 build.gradle.kts 中:
+#        externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt") } }
+#        ndkVersion = "25.2.9519653"
+#        abiFilters += listOf("arm64-v8a")  # 仅 arm64 避免重复编译
+#   3. 把本文件改名为 CMakeLists.txt(覆盖 stub 版)
+#   4. 执行 `gradle assembleDebug --no-daemon`
+#
+# 已知约束:
+#   - muse 框架的 Inject 服务(IEngravingConfiguration / IEngravingFontsProvider /
+#     IImageProvider 等)在 Android 上尚未注册 stub。建议在 JNI_OnLoad 中
+#     调用 muse::modularity::ioc()->registerExport(...) 注册 Android 专用 stub。
+#   - Qt offscreen platform plugin 必须在 nativeInit 中 QPA 加载
+#     (`QGuiApplication::setPlatformName("offscreen")`)以避免 Android 上
+#     缺少 WindowServer 导致 QPainter 无法构造。
+#   - 渲染时 QImage 像素格式需与 AndroidBitmap RGBA_8888 对齐,否则像素拷贝
+#     需做格式转换(engraving_jni.cpp::renderToBitmap 已处理)。
+
+cmake_minimum_required(VERSION 3.22.1)
+
+# 项目名:与 stub 版保持一致,产物 libmusescore_jni.so
+project(musescore_jni LANGUAGES CXX)
+
+# =============================================================================
+# Qt6 for Android 路径(由环境变量 QT_ANDROID_HOME 指定)
+# =============================================================================
+if(NOT DEFINED ENV{QT_ANDROID_HOME})
+    message(FATAL_ERROR
+        "QT_ANDROID_HOME 环境变量未设置。请设置到 Qt6 for Android 安装根目录,"
+        "例如 C:/Qt/6.7.3/android_arm64_v8a"
+    )
+endif()
+set(QT_ANDROID_HOME $ENV{QT_ANDROID_HOME})
+list(APPEND CMAKE_PREFIX_PATH "${QT_ANDROID_HOME}")
+list(APPEND CMAKE_FIND_ROOT_PATH "${QT_ANDROID_HOME}")
+
+# 强制使用 Qt 自己的 CMake 配置(避免系统 Qt 干扰)
+set(QT_NO_PACKAGE_VERSION_CHECK ON)
+
+# =============================================================================
+# 上游 MuseScore CMake 模块(引入 engraving / muse_global / muse_draw targets)
+# =============================================================================
+# 顶层 MuseScore 源码根目录
+set(MUSESCORE_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../..")
+
+# 引入上游 buildscripts/cmake 中的工具函数(declare_module / setup_module / FindXxx)
+list(APPEND CMAKE_MODULE_PATH
+    "${MUSESCORE_SOURCE_DIR}/buildscripts/cmake"
+)
+
+# 引入上游 engraving 模块(添加子目录会让其所有依赖自动级联加载)
+# 注意:上游 src/CMakeLists.txt 体量很大(数百个 target),Android 端不需要全部,
+# 因此直接添加 engraving 子目录而非顶层 src/CMakeLists.txt:
+add_subdirectory(
+    "${MUSESCORE_SOURCE_DIR}/src/engraving"
+    "${CMAKE_BINARY_DIR}/engraving"
+)
+# muse 框架核心模块(engraving 隐式依赖)
+add_subdirectory(
+    "${MUSESCORE_SOURCE_DIR}/src/framework/global"
+    "${CMAKE_BINARY_DIR}/muse_global"
+)
+add_subdirectory(
+    "${MUSESCORE_SOURCE_DIR}/src/framework/draw"
+    "${CMAKE_BINARY_DIR}/muse_draw"
+)
+
+# =============================================================================
+# JNI 桥接库(直接使用上游 src/engraving/jni/CMakeLists.txt)
+# =============================================================================
+add_subdirectory(
+    "${MUSESCORE_SOURCE_DIR}/src/engraving/jni"
+    "${CMAKE_BINARY_DIR}/musescore_jni"
+)
+
+# =============================================================================
+# Qt offscreen platform plugin(运行时由 QPA 加载)
+# =============================================================================
+# 把 Qt 安装目录中的 platforms/libplugins_platforms_qtforandroid.so 自动打包到 jniLibs
+# 由 build.gradle.kts 的 sourceSets.main.jniLibs.srcDirs 处理
+
+# =============================================================================
+# 编译选项
+# =============================================================================
+set(CMAKE_CXX_STANDARD 17 CACHE STRING "C++ standard")
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+# 警告级别(与 stub 版一致)
+add_compile_options(
+    -Wall
+    -Wextra
+    -Wno-unused-parameter
+    -Wno-unused-function
+    -Wno-deprecated-declarations
+)
+
+# Release 默认优化
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+endif()
+
+# 链接选项:消除未使用符号 + 静态链接 libstdc++ 避免 libc++_shared.so 依赖
+# (与 stub 版使用的 -static-libstdc++ 一致)
+add_link_options(
+    -Wl,--gc-sections
+    -Wl,--exclude-libs,ALL
+)
+
+# =============================================================================
+# STL 配置(Qt for Android 默认 c++_shared)
+# =============================================================================
+set(ANDROID_STL "c++_shared" CACHE STRING "" FORCE)

@@ -1,0 +1,5 @@
+/build/
+/toolchain/
+/.gradle-user-home/
+/dist/*.apk
+!/dist/README.md

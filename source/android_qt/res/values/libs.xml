@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- DO NOT EDIT THIS: This file is populated automatically by the deployment tool. -->
+
+    <array name="bundled_libs">
+        <!-- %%INSERT_EXTRA_LIBS%% -->
+    </array>
+
+    <array name="qt_libs">
+        <!-- %%INSERT_QT_LIBS%% -->
+    </array>
+
+    <array name="load_local_libs">
+        <!-- %%INSERT_LOCAL_LIBS%% -->
+        <item>arm64-v8a;libqml_Qt5Compat_GraphicalEffects_private_qtgraphicaleffectsprivateplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_Qt5Compat_GraphicalEffects_qtgraphicaleffectsplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQml_Base_qmlplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQml_Models_modelsplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQml_WorkerScript_workerscriptplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQml_qmlmetaplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Basic_impl_qtquickcontrols2basicstyleimplplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Basic_qtquickcontrols2basicstyleplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Fusion_impl_qtquickcontrols2fusionstyleimplplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Fusion_qtquickcontrols2fusionstyleplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Imagine_impl_qtquickcontrols2imaginestyleimplplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Imagine_qtquickcontrols2imaginestyleplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Material_impl_qtquickcontrols2materialstyleimplplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Material_qtquickcontrols2materialstyleplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Universal_impl_qtquickcontrols2universalstyleimplplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_Universal_qtquickcontrols2universalstyleplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_impl_qtquickcontrols2implplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Controls_qtquickcontrols2plugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Layouts_qquicklayoutsplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Shapes_qmlshapesplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Templates_qtquicktemplates2plugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_Window_quickwindowplugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_QtQuick_qtquick2plugin_arm64-v8a.so</item>
+        <item>arm64-v8a;libqml_Qt_labs_platform_qtlabsplatformplugin_arm64-v8a.so</item>
+    </array>
+
+    <string name="static_init_classes"><!-- %%INSERT_INIT_CLASSES%% --></string>
+    <string name="use_local_qt_libs"><!-- %%USE_LOCAL_QT_LIBS%% --></string>
+    <string name="bundle_local_qt_libs"><!-- %%BUNDLE_LOCAL_QT_LIBS%% --></string>
+    <string name="system_libs_prefix"><!-- %%SYSTEM_LIBS_PREFIX%% --></string>
+</resources>

@@ -1,0 +1,190 @@
+# ⚠️ 实验性工作流 —— 非出货构建流程
+#
+# 本工作流构建的是 `android/` 目录下的 Kotlin + Compose PoC 骨架及其 `musescore_jni`
+# 目标，属于项目早期的技术探索。该骨架的 Gradle 构建脚本并不完整，**本工作流当前无法
+# 成功产出可用 APK/AAB**，保留它仅为记录设计意图。
+#
+# muses_go 出货 APK 使用的是 Qt 全量移植路线，构建方式见：
+#   docs/muses_go/ANDROID_BUILD.md 与 scripts/android/*.ps1
+#
+# 因此这里只保留手动触发（workflow_dispatch），不在 push / pull_request 上自动运行，
+# 以免持续产生失败的检查状态。
+#
+# 参考 Krita CI 模板: https://invent.kde.org/graphics/krita
+
+name: Android Build (experimental PoC)
+
+on:
+  workflow_dispatch:
+
+# 集中定义环境变量,避免硬编码
+env:
+  ANDROID_NDK_VERSION: 25.2.9519653   # 对应 NDK r25b
+  QT_VERSION: 6.8.0
+  ANDROID_PLATFORM: android-28
+  CMAKE_VERSION: 3.28.3
+  JAVA_VERSION: 17
+
+jobs:
+  # ============================================================
+  # Job 1-3: 三 ABI 并行构建(matrix)
+  # 产出: libmusescore_jni.so + 对应 ABI 的 APK
+  # ============================================================
+  build:
+    name: build-${{ matrix.abi }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abi: arm64-v8a
+            arch: aarch64
+            qt_arch: android_arm64_v8a
+          - abi: armeabi-v7a
+            arch: armv7a
+            qt_arch: android_armv7
+          - abi: x86_64
+            arch: x86_64
+            qt_arch: android_x86_64
+
+    steps:
+      # 1. 检出代码
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. 安装 JDK 17
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      # 3. 安装 Android SDK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      # 4. 安装 Android NDK r25b
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25b
+
+      # 5. 同步 ANDROID_NDK_HOME (工具链文件依赖此变量)
+      - name: Set ANDROID_NDK_HOME
+        run: echo "ANDROID_NDK_HOME=$ANDROID_NDK_ROOT" >> $GITHUB_ENV
+
+      # 6. 安装 CMake 3.28+
+      - name: Setup CMake
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: ${{ env.CMAKE_VERSION }}
+
+      # 7. 安装 Qt 6 for Android (按 ABI 选择对应架构)
+      - name: Install Qt for Android
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          target: android
+          arch: ${{ matrix.qt_arch }}
+
+      # 8. CMake 配置 (仓库根即源码根)
+      - name: Configure CMake
+        run: |
+          cmake -B build-android-${{ matrix.abi }} -S . \
+            -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/buildscripts/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=${{ matrix.abi }} \
+            -DANDROID_PLATFORM=${{ env.ANDROID_PLATFORM }} \
+            -DCMAKE_PREFIX_PATH=$Qt6_DIR/lib/cmake \
+            -DMUSESCORE_BUILD_CONFIGURATION=android \
+            -DBUILD_TESTING=OFF
+
+      # 9. 编译 native 库 (musescore_jni target)
+      - name: Build native library
+        run: |
+          cmake --build build-android-${{ matrix.abi }} --target musescore_jni -j$(nproc)
+
+      # 10. 安装 Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      # 设置 ABI_PASCAL 环境变量 (用于 Gradle 任务名: assemble<Abi>Debug)
+      - name: Set ABI_PASCAL env
+        run: |
+          case "${{ matrix.abi }}" in
+            arm64-v8a)   echo "ABI_PASCAL=Arm64V8a"   >> $GITHUB_ENV ;;
+            armeabi-v7a) echo "ABI_PASCAL=ArmeabiV7a" >> $GITHUB_ENV ;;
+            x86_64)      echo "ABI_PASCAL=X86_64"     >> $GITHUB_ENV ;;
+          esac
+
+      # 11. 构建 APK (按 ABI 分包)
+      - name: Build APK
+        working-directory: android
+        run: |
+          ./gradlew assemble${ABI_PASCAL}Debug --no-daemon
+
+      # 12. 上传 APK artifact
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: muses_go-poc-${{ matrix.abi }}-apk
+          path: android/app/build/outputs/apk/**/debug/*.apk
+
+      # 13. 上传 native 库 artifact (供 AAB 聚合 job 使用)
+      - name: Upload native library
+        uses: actions/upload-artifact@v4
+        with:
+          name: libmusescore-jni-${{ matrix.abi }}
+          path: build-android-${{ matrix.abi }}/src/engraving/jni/libmusescore_jni.so
+
+  # ============================================================
+  # Job 4: 聚合三 ABI 为 AAB (Android App Bundle)
+  # 等待 3 个 build matrix job 全部完成后执行
+  # ============================================================
+  build-appbundle:
+    name: Build AAB (aggregate)
+    needs: [build]
+    runs-on: ubuntu-22.04
+    steps:
+      # 1. 检出代码
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. 安装 JDK 17
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      # 3. 下载所有 ABI 的 native 库 (3 个 artifact)
+      - name: Download all ABI native libraries
+        uses: actions/download-artifact@v4
+        with:
+          pattern: libmusescore-jni-*
+          path: downloaded-libs
+
+      # 4. 将 .so 放到 jniLibs/<abi>/ (AGP 自动识别此目录)
+      - name: Place native libraries into jniLibs
+        run: |
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            mkdir -p android/app/src/main/jniLibs/$abi
+            cp downloaded-libs/libmusescore-jni-$abi/libmusescore_jni.so \
+               android/app/src/main/jniLibs/$abi/
+          done
+
+      # 5. 安装 Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      # 6. 构建 AAB (bundleRelease)
+      - name: Build AAB
+        working-directory: android
+        run: |
+          ./gradlew bundleRelease --no-daemon
+
+      # 7. 上传 AAB artifact
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: muses_go-poc-aab
+          path: android/app/build/outputs/bundle/release/*.aab

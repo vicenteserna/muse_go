@@ -1,0 +1,92 @@
+{
+    "mnx": {
+        "version": 1
+    },
+    "global": {
+        "measures": [
+            {
+                "id": "m1"
+            },
+            {
+                "id": "m2"
+            },
+            {
+                "id": "m3"
+            },
+            {
+                "id": "m4"
+            }
+        ]
+    },
+    "parts": [
+        {
+            "id": "P1",
+            "name": "Harpsichord 1",
+            "shortName": "Hpschd. 1",
+            "staves": 2,
+            "measures": [
+                {
+                    "clefs": [
+                        {
+                            "clef": {
+                                "sign": "G",
+                                "staffPosition": -2
+                            }
+                        },
+                        {
+                            "staff": 2,
+                            "clef": {
+                                "sign": "F",
+                                "staffPosition": 2
+                            }
+                        }
+                    ],
+                    "sequences": []
+                },
+                {
+                    "sequences": []
+                },
+                {
+                    "sequences": []
+                },
+                {
+                    "sequences": []
+                }
+            ]
+        }
+    ],
+    "layouts": [
+        {
+            "id": "badStaff",
+            "content": [
+                {
+                    "type": "group",
+                    "label": "Harpsichord 1",
+                    "symbol": "brace",
+                    "content": [
+                        {
+                            "type": "staff",
+                            "sources": [
+                                {
+                                    "part": "P1",
+                                    "staff": 1,
+                                    "label": "RH"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "staff",
+                            "sources": [
+                                {
+                                    "part": "P2",
+                                    "staff": 3,
+                                    "label": "LH"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

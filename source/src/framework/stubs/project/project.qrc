@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/MuseScore/Project/qmldir</file>
+        <file>qml/MuseScore/Project/ScoresPage.qml</file>
+        <file>qml/MuseScore/Project/NewScoreDialog.qml</file>
+        <file>qml/MuseScore/Project/AskSaveLocationTypeDialog.qml</file>
+        <file>qml/MuseScore/Project/ExportDialog.qml</file>
+        <file>qml/MuseScore/Project/MigrationDialog.qml</file>
+        <file>qml/MuseScore/Project/ProjectPropertiesDialog.qml</file>
+        <file>qml/MuseScore/Project/AudioGenerationSettings.qml</file>
+        <file>qml/MuseScore/Project/ScoresView.qml</file>
+        <file>qml/MuseScore/Project/ScoresListView.qml</file>
+        <file>qml/MuseScore/Project/ScoresGridView.qml</file>
+        <file>qml/MuseScore/Project/Message.qml</file>
+    </qresource>
+</RCC>

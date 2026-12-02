@@ -1,0 +1,6 @@
+<resources>
+    <dimen name="toolbar_button_size">56dp</dimen>
+    <dimen name="toolbar_padding">12dp</dimen>
+    <dimen name="palette_item_size">64dp</dimen>
+    <dimen name="bottom_sheet_peek_height">160dp</dimen>
+</resources>

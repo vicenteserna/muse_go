@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">MuseScore</string>
+    <string name="app_name_launcher">muses_go</string>
+    <string name="action_open">Open</string>
+    <string name="action_save">Save</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_export">Export</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_parts">Parts</string>
+    <string name="action_shortcut_help">Gesture Help</string>
+    <string name="loading">Loading…</string>
+    <string name="error_load_failed">Failed to load score</string>
+    <string name="error_save_failed">Failed to save score</string>
+    <string name="error_soundfont_load_failed">Failed to load SoundFont</string>
+    <string name="error_native_lib_load_failed">Native library failed to load. Running in stub mode.</string>
+    <string name="notification_saving">Saving score…</string>
+    <string name="notification_channel_save">Score Saving</string>
+    <string name="notification_channel_save_desc">Background score saving service</string>
+    <!-- HomeScreen -->
+    <string name="home_recent">Recent</string>
+    <string name="home_open_file">Open File</string>
+    <string name="home_new_score">New Score</string>
+    <!-- ScoreViewer -->
+    <string name="viewer_title_default">Score Viewer</string>
+    <string name="viewer_part_all">All (Full Score)</string>
+    <!-- Export -->
+    <string name="export_format_pdf">PDF</string>
+    <string name="export_format_png">PNG</string>
+    <string name="export_format_midi">MIDI</string>
+    <string name="export_format_musicxml">MusicXML</string>
+    <string name="export_format_mxl">MXL (Compressed)</string>
+    <string name="export_format_mp3">MP3 (Audio)</string>
+    <string name="export_format_wav">WAV (Audio)</string>
+    <string name="export_range_all">All</string>
+    <string name="export_range_selected_part">Current Part</string>
+    <string name="export_range_selection">Selection</string>
+    <!-- Settings -->
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Follow System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_about">About</string>
+</resources>

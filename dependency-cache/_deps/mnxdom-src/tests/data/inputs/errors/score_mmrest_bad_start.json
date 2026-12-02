@@ -1,0 +1,51 @@
+{
+    "mnx": {
+        "version": 1
+    },
+    "global": {
+        "measures": [
+            {
+                "id": "m1"
+            }
+        ]
+    },
+    "parts": [
+        {
+            "id": "P2",
+            "name": "Harpsichord 1",
+            "shortName": "Hpschd. 1",
+            "staves": 2,
+            "measures": [
+                {
+                    "clefs": [
+                        {
+                            "clef": {
+                                "sign": "G",
+                                "staffPosition": -2
+                            }
+                        },
+                        {
+                            "staff": 2,
+                            "clef": {
+                                "sign": "F",
+                                "staffPosition": 2
+                            }
+                        }
+                    ],
+                    "sequences": []
+                }
+            ]
+        }
+    ],
+    "scores": [
+        {
+            "name": "Score",
+            "multimeasureRests": [
+                {
+                    "start": "m3",
+                    "duration": 1
+                }
+            ]
+        }
+    ]
+}

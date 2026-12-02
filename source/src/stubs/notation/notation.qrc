@@ -1,0 +1,21 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/MuseScore/NotationScene/qmldir</file>
+        <file>qml/MuseScore/NotationScene/NotationView.qml</file>
+        <file>qml/MuseScore/NotationScene/ZoomControl.qml</file>
+        <file>qml/MuseScore/NotationScene/ViewModeControl.qml</file>
+        <file>qml/MuseScore/NotationScene/PartsDialog.qml</file>
+        <file>qml/MuseScore/NotationScene/NotationToolBar.qml</file>
+        <file>qml/MuseScore/NotationScene/ConcertPitchControl.qml</file>
+        <file>qml/MuseScore/NotationScene/NoteInputBar.qml</file>
+        <file>qml/MuseScore/NotationScene/NoteInputBarCustomizationDialog.qml</file>
+        <file>qml/MuseScore/NotationScene/UndoRedoToolBar.qml</file>
+        <file>qml/MuseScore/NotationScene/Timeline.qml</file>
+        <file>qml/MuseScore/NotationScene/SelectionFilterPanel.qml</file>
+        <file>qml/MuseScore/NotationScene/UndoHistoryPanel.qml</file>
+        <file>qml/MuseScore/NotationScene/PianoKeyboardPanel.qml</file>
+        <file>qml/MuseScore/NotationScene/PercussionPanel.qml</file>
+        <file>qml/MuseScore/NotationScene/PercussionPanelPadSwapDialog.qml</file>
+        <file>qml/MuseScore/NotationScene/EditPercussionPanelShortcutDialog.qml</file>
+    </qresource>
+</RCC>

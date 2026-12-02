@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-only
+  MuseScore Android - Cloud Backup Rules (Android 12+ / API 31+)
+
+  定义哪些应用数据可被备份到用户 Google 帐户或设备迁移目标。
+  参考文档:https://developer.android.com/identity/data/backup
+
+  设计原则:
+    1. 用户的乐谱文件(.mscz/.mscx)默认不自动备份——文件可能较大,
+       且用户通常通过 SAF 保存在 Documents/ 目录,该目录已由系统自动同步。
+    2. 应用首选项、最近文件列表、最近使用的 SoundFont 路径等小数据允许备份,
+       便于用户换机后无缝恢复工作环境。
+    3. SoundFont(.sf2/.sf3)体积通常 50MB+,不纳入自动备份。
+    4. cache/ 与 code_cache/ 一律排除(可由应用重建)。
+    5. no_backup/ 目录的文件(如 native libs 的解压副本)显式排除。
+-->
+<full-backup-content>
+    <!-- ===== 允许备份(应用私有数据目录 files/) ===== -->
+    <!-- 用户最近文件索引(仅文件路径列表,不含乐谱内容本身) -->
+    <include domain="file" path="recent_files.json" />
+    <!-- 应用首选项(主题、PPI profile、最近使用的 SoundFont 路径等) -->
+    <include domain="sharedpref" path="." />
+
+    <!-- ===== 排除(出于隐私 / 大文件 / 可重建原因) ===== -->
+    <!-- 乐谱内容文件——用户应通过 SAF 显式选择是否同步到云盘 -->
+    <exclude domain="file" path="scores/" />
+    <!-- SoundFont 大文件 -->
+    <exclude domain="file" path="soundfonts/" />
+    <!-- 渲染缓存(GlyphCache / 缩略图等) -->
+    <exclude domain="file" path="cache/" />
+    <exclude domain="file" path="code_cache/" />
+    <exclude domain="file" path="no_backup/" />
+    <!-- 设备 profile 探测结果(换机后应重新探测,旧 profile 无意义) -->
+    <exclude domain="sharedpref" path="device_profile.xml" />
+</full-backup-content>

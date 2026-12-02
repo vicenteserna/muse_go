@@ -1,0 +1,82 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-Studio-CLA-applies
+ *
+ * MuseScore Studio
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2021 MuseScore Limited and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+import QtQuick
+import QtQuick.Layouts
+
+import Muse.Ui
+import "qrc:/Muse/UiComponents" as UiComponentsQml
+import Muse.UiComponents
+import "qrc:/MuseScore/Palette" as PaletteQml
+
+Item {
+    id: root
+
+    property alias navigationSection: navPanel.section
+    property alias contentNavigationPanelOrderStart: navPanel.order
+
+    NavigationPanel {
+        id: navPanel
+        name: "DrumsetSection"
+        direction: NavigationPanel.Vertical
+        enabled: root.enabled && root.visible
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        anchors.leftMargin: 12
+        anchors.rightMargin: 8
+
+        spacing: 12
+
+        Column {
+            Layout.alignment: Qt.AlignVCenter
+
+            spacing: 6
+
+            UiComponentsQml.StyledTextLabel {
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                height: 20
+                width: customizeKitButton.width
+
+                text: drumsetView.pitchName
+            }
+
+            UiComponentsQml.FlatButton {
+                id: customizeKitButton
+
+                text: qsTrc("palette", "Customize kit")
+
+                onClicked: {
+                    drumsetView.customizeKit()
+                }
+            }
+        }
+
+        PaletteQml.DrumsetPanelView {
+            id: drumsetView
+
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+        }
+    }
+}

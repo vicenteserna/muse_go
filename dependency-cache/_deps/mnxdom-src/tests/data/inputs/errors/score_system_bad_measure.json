@@ -1,0 +1,38 @@
+{
+    "mnx": {
+        "version": 1
+    },
+    "global": {
+        "measures": []
+    },
+    "parts": [
+        {
+            "id": "P1",
+            "name": "Organ",
+            "shortName": "Org.",
+            "staves": 3,
+            "measures": []
+        },
+        {
+            "id": "P2",
+            "name": "Harpsichord 1",
+            "shortName": "Hpschd. 1",
+            "staves": 2,
+            "measures": []
+        }
+    ],
+    "scores": [
+        {
+            "name": "Score",
+            "pages": [
+                {
+                    "systems": [
+                        {
+                            "measure": "m1"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

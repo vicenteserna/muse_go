@@ -1,0 +1,54 @@
+2026-12-01 20:28:04,657 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_arm64_v8a/Updates.xml.sha256
+2026-12-01 20:28:04,966 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_arm64_v8a/Updates.xml.sha256
+2026-12-01 20:28:05,283 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_arm64_v8a/Updates.xml.sha256
+2026-12-01 20:28:05,557 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_arm64_v8a/Updates.xml.sha256
+2026-12-01 20:28:05,863 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_arm64_v8a/Updates.xml.sha256
+2026-12-01 20:28:06,158 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+2026-12-01 20:28:06,158 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to retrieve arches list with extension `arm64_v8a`. Please check that this extension exists for this version of Qt: if not, code changes will be necessary.
+2026-12-01 20:28:06,159 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86/Updates.xml.sha256
+2026-12-01 20:28:06,459 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86/Updates.xml.sha256
+2026-12-01 20:28:06,745 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86/Updates.xml.sha256
+2026-12-01 20:28:07,038 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86/Updates.xml.sha256
+2026-12-01 20:28:07,329 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86/Updates.xml.sha256
+2026-12-01 20:28:07,641 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+2026-12-01 20:28:07,642 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to retrieve arches list with extension `x86`. Please check that this extension exists for this version of Qt: if not, code changes will be necessary.
+2026-12-01 20:28:07,642 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86_64/Updates.xml.sha256
+2026-12-01 20:28:07,956 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86_64/Updates.xml.sha256
+2026-12-01 20:28:08,246 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86_64/Updates.xml.sha256
+2026-12-01 20:28:08,539 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86_64/Updates.xml.sha256
+2026-12-01 20:28:08,855 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_x86_64/Updates.xml.sha256
+2026-12-01 20:28:09,123 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+2026-12-01 20:28:09,123 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to retrieve arches list with extension `x86_64`. Please check that this extension exists for this version of Qt: if not, code changes will be necessary.
+2026-12-01 20:28:09,123 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_armv7/Updates.xml.sha256
+2026-12-01 20:28:09,414 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_armv7/Updates.xml.sha256
+2026-12-01 20:28:09,685 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_armv7/Updates.xml.sha256
+2026-12-01 20:28:09,979 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_armv7/Updates.xml.sha256
+2026-12-01 20:28:10,279 - aqt.helper - DEBUG - helper 139915884043200 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_6102/qt6_6102_armv7/Updates.xml.sha256
+2026-12-01 20:28:10,557 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+2026-12-01 20:28:10,557 - aqt.metadata - DEBUG - metadata 139915884043200 Failed to retrieve arches list with extension `armv7`. Please check that this extension exists for this version of Qt: if not, code changes will be necessary.
+2026-12-01 20:28:10,557 - aqt.main - ERROR - installer 139915884043200 No architectures available for this request.
+==============================Suggested follow-up:==============================
+* Please use 'aqt list-qt linux android' to show versions of Qt available.
+2026-12-01 20:28:27,300 - aqt.main - INFO - installer 140581627194304 aqtinstall(aqt) v3.3.0 on Python 3.15.2 [CPython Clang 23.1.3 ]
+2026-12-01 20:28:27,668 - aqt.main - INFO - installer 140581627194304 Downloading Qt installer to /home/vsm/.local/share/aqt/tmp/qt-online-installer-linux-x64-online.run
+2026-12-01 20:28:27,669 - aqt.helper - DEBUG - helper 140581627194304 Attempt to download checksum at https://download.qt.io/official_releases/online_installers/qt-online-installer-linux-x64-online.run.sha256
+2026-12-01 20:28:28,271 - aqt.helper - DEBUG - helper 140581627194304 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/archive/online_installers/4.11/qt-online-installer-linux-x64-4.11.0.run
+2026-12-01 20:28:28,272 - aqt.helper - INFO - helper 140581627194304 Redirected: mirrors.20i.com
+2026-12-01 20:28:31,088 - aqt.main - INFO - installer 140581627194304 [0] Arguments: /home/vsm/.local/share/aqt/tmp/qt-online-installer-linux-x64-online.run, --accept-licenses, --accept-obligations, --confirm-command, search, linux, android, 6.10.2
+[9] Operations sanity check succeeded.
+[10] Using metadata cache from "/home/vsm/.cache/qt-unified-linux-online"
+[10] Found 0 cached items.
+[10] Reading Qt Account settings from disk: "/home/vsm/.local/share/Qt/qtaccount.ini"
+[10] Warning: Qt Account settings file [/home/vsm/.local/share/Qt/qtaccount.ini] does not exist.
+[10] Warning: Could not find Qt Account.
+[10] QtAccount information:
+[10] Login completed: false
+[10] Email: ""
+[10] Total number of licenses: 0
+[10] Account type: 3
+[569] Warning: No QtAccount credentials found. Please login via the maintenance tool of the SDK.
+[796] Warning: Network error: [ QNetworkReply::ProtocolInvalidOperationError ] "Invalid password"
+[796] Warning: Invalid password
+[796] Warning: Invalid password
+[796] Warning: No valid license found.
+

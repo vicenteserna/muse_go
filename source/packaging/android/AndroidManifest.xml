@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MuseScore Android - Qt for Android 路径(Krita 风格)
+  ====================================================
+  本清单由 Qt 的 androiddeployqt 工具读取,用于生成最终 APK。
+  主 Activity 为 QtActivity,负责加载 libmscore.so + Qt 平台插件,
+  并通过 QQmlApplicationEngine 加载桌面端 QML UI(qrc:/qml/platform/android/Main.qml)。
+
+  保留所有桌面端 intent-filter(.mscz / .mscx / .musicxml / .midi)。
+  保留 SAF 备份规则、大堆内存、硬件加速、OnBackInvokedCallback 等配置。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:versionCode="102"
+    android:versionName="1.0.2">
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-feature android:name="android.hardware.touchscreen" android:required="true" />
+    <uses-feature android:name="android.hardware.type.pc" android:required="false" />
+
+    <supports-screens
+        android:smallScreens="false"
+        android:normalScreens="false"
+        android:largeScreens="true"
+        android:xlargeScreens="true" />
+
+    <application
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="MuseScore"
+        android:supportsRtl="true"
+        android:largeHeap="true"
+        android:hardwareAccelerated="true"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="34">
+
+        <!-- Qt for Android 加载的 native 库:libmscore.so(CMake qt_add_executable 产物) -->
+        <meta-data
+            android:name="android.app.lib_name"
+            android:value="mscore" />
+
+        <!-- Qt 应用源码目录(由 androiddeployqt 自动设置) -->
+        <meta-data
+            android:name="android.app.source_dir"
+            android:value="." />
+
+        <!-- 主 Activity:QtActivity,负责启动 Qt 事件循环 + 加载 QML -->
+        <activity
+            android:name="org.qtproject.qt.android.bindings.QtActivity"
+            android:exported="true"
+            android:label="MuseScore"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- MuseScore native formats -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-musescore" />
+                <data android:pathPattern=".*\\.mscz" />
+                <data android:pathPattern=".*\\.mscx" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-musescore+xml" />
+                <data android:pathPattern=".*\\.mscx" />
+            </intent-filter>
+
+            <!-- MusicXML formats -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.recordare.musicxml" />
+                <data android:mimeType="application/vnd.recordare.musicxml+xml" />
+                <data android:pathPattern=".*\\.musicxml" />
+                <data android:pathPattern=".*\\.mxl" />
+            </intent-filter>
+
+            <!-- MIDI formats -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/midi" />
+                <data android:mimeType="audio/x-midi" />
+                <data android:mimeType="audio/kar" />
+                <data android:pathPattern=".*\\.mid" />
+                <data android:pathPattern=".*\\.midi" />
+                <data android:pathPattern=".*\\.kar" />
+            </intent-filter>
+        </activity>
+
+        <!-- Qt Android 平台插件服务(由 Qt 提供,必须存在) -->
+        <service
+            android:name="org.qtproject.qt.android.bindings.QtService"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
